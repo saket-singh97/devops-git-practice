@@ -23,3 +23,14 @@ My own Git reference, started on Day 22 of #90DaysOfDevOps. I add new commands h
 | `git add <file>` | stages a file for the next commit | `git add git-commands.md` |
 | `git add .` | stages every change in this folder | `git add .` |
 | `git commit -m "<message>"` | saves everything staged as one commit | `git commit -m "Add basic workflow commands"` |
+## Viewing Changes
+
+| Command | What it does | Example |
+|---|---|---|
+| `git diff` | changes I haven't staged yet | `git diff` |
+| `git diff --staged` | changes that are staged and go into the next commit | `git diff --staged` |
+| `git log` | full history: hash, author, date, message | `git log` |
+| `git log --oneline` | one line per commit | `git log --oneline` |
+| `git log --oneline --graph --all` | history with branches drawn as lines | `git log --oneline --graph --all` |
+| `git log --stat` | which files each commit changed | `git log --stat` |
+| `git show <hash>` | one commit with its full diff | `git show HEAD` |
