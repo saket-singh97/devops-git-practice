@@ -34,5 +34,9 @@ My own Git reference, started on Day 22 of #90DaysOfDevOps. I add new commands h
 | `git log --oneline --graph --all` | history with branches drawn as lines | `git log --oneline --graph --all` |
 | `git log --stat` | which files each commit changed | `git log --stat` |
 | `git show <hash>` | one commit with its full diff | `git show HEAD` |
-[main ffef47b] Add viewing changes commandscat
- 1 file changed, 11 insertions(+)
+## Undoing Changes
+
+| Command | What it does | Example |
+|---|---|---|
+| `git restore <file>` | throws away my unstaged edits in a file, there is no undo | `git restore git-commands.md` |
+| `git restore --staged <file>` | unstages a file, my edits stay on disk | `git restore --staged git-commands.md` |
