@@ -14,3 +14,12 @@ My own Git reference, started on Day 22 of #90DaysOfDevOps. I add new commands h
 | `git config --list --show-origin` | every setting and the file it comes from | `git config --list --show-origin` |
 | `git init` | turns the current folder into a Git repo, creates `.git/` | `git init` |
 | `git <command> --help` | opens the manual for a command | `git log --help` |
+## Basic Workflow
+
+| Command | What it does | Example |
+|---|---|---|
+| `git status` | what changed, what's staged, which branch I'm on | `git status` |
+| `git status -s` | the same in short form, one line per file | `git status -s` |
+| `git add <file>` | stages a file for the next commit | `git add git-commands.md` |
+| `git add .` | stages every change in this folder | `git add .` |
+| `git commit -m "<message>"` | saves everything staged as one commit | `git commit -m "Add basic workflow commands"` |
