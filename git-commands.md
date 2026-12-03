@@ -40,3 +40,33 @@ My own Git reference, started on Day 22 of #90DaysOfDevOps. I add new commands h
 |---|---|---|
 | `git restore <file>` | throws away my unstaged edits in a file, there is no undo | `git restore git-commands.md` |
 | `git restore --staged <file>` | unstages a file, my edits stay on disk | `git restore --staged git-commands.md` |
+
+## Branching
+
+| Command | What it does | Example |
+|---|---|---|
+| `git branch` | lists my local branches, `*` marks the one I'm on | `git branch` |
+| `git branch -a` | local branches and the ones on GitHub (`remotes/origin/...`) | `git branch -a` |
+| `git branch -vv` | each branch with its last commit and the GitHub branch it tracks | `git branch -vv` |
+| `git branch <name>` | creates a branch at the current commit, but doesn't move me there | `git branch feature-1` |
+| `git switch <name>` | moves me to another branch | `git switch feature-1` |
+| `git switch -c <name>` | creates a branch and moves me there in one step | `git switch -c feature-2` |
+| `git checkout <name>` | the older way to switch. It also restores files, so `switch` is clearer | `git checkout feature-1` |
+| `git branch --show-current` | prints only the name of the branch I'm on | `git branch --show-current` |
+| `git branch -d <name>` | deletes a branch, but only if its work is already merged | `git branch -d feature-2` |
+| `git branch -D <name>` | deletes a branch even if its commits would be lost | `git branch -D old-idea` |
+
+## Remotes (GitHub)
+
+| Command | What it does | Example |
+|---|---|---|
+| `git remote add origin <url>` | connects my repo to one on GitHub, `origin` is the usual name | `git remote add origin https://github.com/saket-singh97/devops-git-practice.git` |
+| `git remote -v` | shows the remotes and their URLs | `git remote -v` |
+| `git push -u origin <branch>` | uploads a branch. `-u` remembers the link, after that `git push` is enough | `git push -u origin main` |
+| `git push` | uploads new commits of the branch I'm on | `git push` |
+| `git fetch` | downloads new commits from GitHub, my files stay as they are | `git fetch` |
+| `git pull` | `git fetch` and then merges the new commits into my branch | `git pull` |
+| `git log --oneline main..origin/main` | commits that are on GitHub but not in my `main` yet | `git log --oneline main..origin/main` |
+| `git clone <url>` | downloads a whole repo with all its history | `git clone https://github.com/octocat/Hello-World.git` |
+| `git remote add upstream <url>` | adds the original repo of a fork, to get its updates later | `git remote add upstream https://github.com/octocat/Hello-World.git` |
+| `git push origin --delete <branch>` | deletes a branch on GitHub | `git push origin --delete feature-1` |
