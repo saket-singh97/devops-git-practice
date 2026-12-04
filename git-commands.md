@@ -70,3 +70,41 @@ My own Git reference, started on Day 22 of #90DaysOfDevOps. I add new commands h
 | `git clone <url>` | downloads a whole repo with all its history | `git clone https://github.com/octocat/Hello-World.git` |
 | `git remote add upstream <url>` | adds the original repo of a fork, to get its updates later | `git remote add upstream https://github.com/octocat/Hello-World.git` |
 | `git push origin --delete <branch>` | deletes a branch on GitHub | `git push origin --delete feature-1` |
+
+## Merging
+
+| Command | What it does | Example |
+|---|---|---|
+| `git merge <branch>` | brings another branch's commits into the branch I'm on | `git merge feature-login` |
+| `git merge <branch> --no-edit` | merges and keeps Git's default message, without opening an editor | `git merge feature-signup --no-edit` |
+| `git merge --no-ff <branch>` | always makes a merge commit, even when a fast-forward is possible | `git merge --no-ff feature-login` |
+| `git merge --squash <branch>` | puts all of the branch's changes in staging as one change, I commit it myself | `git merge --squash feature-profile` |
+| `git merge --abort` | gives up a merge that has conflicts and goes back to before it | `git merge --abort` |
+| `git commit --no-edit` | finishes a merge after I fixed a conflict, with the default message | `git commit --no-edit` |
+
+## Rebase
+
+| Command | What it does | Example |
+|---|---|---|
+| `git rebase <branch>` | moves my branch's commits on top of the newest commit of another branch | `git rebase main` |
+| `git rebase --continue` | goes on after I fixed a conflict in the middle of a rebase | `git rebase --continue` |
+| `git rebase --abort` | cancels the rebase, everything goes back to how it was | `git rebase --abort` |
+
+## Stash
+
+| Command | What it does | Example |
+|---|---|---|
+| `git stash push -m "<message>"` | puts my uncommitted changes aside, the folder is clean again | `git stash push -m "half-done welcome change"` |
+| `git stash list` | all saved stashes, the newest is `stash@{0}` | `git stash list` |
+| `git stash pop` | puts the newest stash back and removes it from the list | `git stash pop` |
+| `git stash apply stash@{n}` | puts a specific stash back and keeps it in the list | `git stash apply stash@{1}` |
+| `git stash drop stash@{n}` | deletes one stash | `git stash drop stash@{0}` |
+| `git stash clear` | deletes all stashes | `git stash clear` |
+
+## Cherry-pick
+
+| Command | What it does | Example |
+|---|---|---|
+| `git cherry-pick <hash>` | copies one commit from another branch onto the branch I'm on | `git cherry-pick 48edc62` |
+| `git cherry-pick <branch>~1` | the same, for the commit one before that branch's last commit | `git cherry-pick feature-hotfix~1` |
+| `git cherry-pick --abort` | cancels a cherry-pick that has conflicts | `git cherry-pick --abort` |
