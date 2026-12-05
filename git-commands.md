@@ -70,6 +70,9 @@ My own Git reference, started on Day 22 of #90DaysOfDevOps. I add new commands h
 | `git clone <url>` | downloads a whole repo with all its history | `git clone https://github.com/octocat/Hello-World.git` |
 | `git remote add upstream <url>` | adds the original repo of a fork, to get its updates later | `git remote add upstream https://github.com/octocat/Hello-World.git` |
 | `git push origin --delete <branch>` | deletes a branch on GitHub | `git push origin --delete feature-1` |
+| `git remote set-url origin <url>` | changes the address of `origin`, for a wrong or renamed repo | `git remote set-url origin https://github.com/saket-singh97/devops-git-practice.git` |
+| `gh repo create <name> --public` | creates an empty repo on GitHub from the terminal | `gh repo create devops-git-practice --public` |
+| `gh repo fork <owner/repo> --clone=false` | forks a repo into my GitHub account | `gh repo fork octocat/Hello-World --clone=false` |
 
 ## Merging
 
@@ -108,3 +111,14 @@ My own Git reference, started on Day 22 of #90DaysOfDevOps. I add new commands h
 | `git cherry-pick <hash>` | copies one commit from another branch onto the branch I'm on | `git cherry-pick 48edc62` |
 | `git cherry-pick <branch>~1` | the same, for the commit one before that branch's last commit | `git cherry-pick feature-hotfix~1` |
 | `git cherry-pick --abort` | cancels a cherry-pick that has conflicts | `git cherry-pick --abort` |
+
+## Reset & Revert
+
+| Command | What it does | Example |
+|---|---|---|
+| `git reset --soft HEAD~1` | undoes the last commit, its changes stay staged | `git reset --soft HEAD~1` |
+| `git reset --mixed HEAD~1` | undoes the last commit, its changes stay in my files but unstaged. Same as `git reset HEAD~1` | `git reset --mixed HEAD~1` |
+| `git reset --hard HEAD~1` | undoes the last commit and throws its changes away. Only for commits that aren't pushed | `git reset --hard HEAD~1` |
+| `git reflog` | every place `HEAD` has been, even after a reset. The way back to "lost" commits | `git reflog -5` |
+| `git reset --hard HEAD@{1}` | goes back to where `HEAD` was one step ago, undoes a bad reset | `git reset --hard HEAD@{1}` |
+| `git revert <hash>` | makes a new commit that undoes an old one. Safe for pushed commits | `git revert --no-edit 2397e0a` |
