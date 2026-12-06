@@ -122,3 +122,32 @@ My own Git reference, started on Day 22 of #90DaysOfDevOps. I add new commands h
 | `git reflog` | every place `HEAD` has been, even after a reset. The way back to "lost" commits | `git reflog -5` |
 | `git reset --hard HEAD@{1}` | goes back to where `HEAD` was one step ago, undoes a bad reset | `git reset --hard HEAD@{1}` |
 | `git revert <hash>` | makes a new commit that undoes an old one. Safe for pushed commits | `git revert --no-edit 2397e0a` |
+
+## GitHub CLI (gh)
+
+| Command | What it does | Example |
+|---|---|---|
+| `gh auth login` | logs `gh` in to GitHub, through the browser or a token | `gh auth login` |
+| `gh auth status` | shows which account is logged in | `gh auth status` |
+| `gh auth refresh -s <scope>` | adds a permission to the login, for example to delete repos | `gh auth refresh -h github.com -s delete_repo` |
+| `gh repo create <name> --public --add-readme` | creates a repo on GitHub that already has a README | `gh repo create gh-cli-test --public --add-readme` |
+| `gh repo clone <owner/repo>` | clones a repo, shorter than the full URL | `gh repo clone saket-singh97/gh-cli-test` |
+| `gh repo view <owner/repo>` | shows a repo's description and README | `gh repo view saket-singh97/gh-cli-test` |
+| `gh repo view --web` | opens the repo in the browser | `BROWSER=explorer.exe gh repo view --web` |
+| `gh repo list` | lists my repos | `gh repo list --limit 10` |
+| `gh repo delete <owner/repo> --yes` | deletes a repo on GitHub, there is no undo | `gh repo delete saket-singh97/gh-cli-test --yes` |
+| `gh issue create` | opens an issue with a title, body and label | `gh issue create --title "..." --body "..." --label documentation` |
+| `gh issue list` | lists open issues, `--state closed` for closed ones | `gh issue list` |
+| `gh issue view <n>` | shows one issue | `gh issue view 1` |
+| `gh issue close <n>` | closes an issue, optionally with a comment | `gh issue close 1 --comment "Done"` |
+| `gh pr create` | opens a pull request from the branch I'm on | `gh pr create --title "..." --body "Closes #2"` |
+| `gh pr list` | lists open pull requests | `gh pr list` |
+| `gh pr view` | shows a pull request, its status and checks | `gh pr view` |
+| `gh pr merge --squash --delete-branch` | merges the pull request and deletes its branch | `gh pr merge --squash --delete-branch` |
+| `gh run list --repo <owner/repo>` | GitHub Actions runs of a repo | `gh run list --repo argoproj/argo-cd --limit 5` |
+| `gh workflow list --repo <owner/repo>` | the workflows a repo has | `gh workflow list --repo argoproj/argo-cd` |
+| `gh api <path>` | calls the GitHub API directly | `gh api user --jq .login` |
+| `gh search repos "<words>"` | searches GitHub repos from the terminal | `gh search repos "devops roadmap" --limit 3` |
+| `gh alias set <name> '<command>'` | makes a shortcut for a gh command | `gh alias set prs 'pr list'` |
+| `gh release create <tag>` | creates a release with a tag | `gh release create v1.0 --title "..." --notes "..."` |
+| `gh gist create <file>` | uploads a file as a gist | `gh gist create --public welcome.txt` |
